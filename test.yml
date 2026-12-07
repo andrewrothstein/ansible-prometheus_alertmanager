@@ -1,5 +1,14 @@
 ---
 - name: Testing andrewrothstein.prometheus_alertmanager
   hosts: all
-  roles:
-    - role: '{{ playbook_dir }}'
+  tasks:
+    - name: Installing andrewrothstein.prometheus_alertmanager
+      ansible.builtin.include_role:
+        name: '{{ playbook_dir }}'
+    - name: Executing 'alertmanager --version'
+      ansible.builtin.command: /usr/local/bin/alertmanager --version
+      changed_when: false
+      register: prometheus_alertmanager_test_output
+    - name: Output from 'alertmanager --version'
+      ansible.builtin.debug:
+        msg: '{{ prometheus_alertmanager_test_output.stdout }}'
