@@ -1,3 +1,7 @@
 ---
+# Installed from git at fixed commits rather than through Ansible Galaxy.
+# v2.2.9
 - name: andrewrothstein.prometheus_installer
-  version: v2.2.7
+  src: https://github.com/andrewrothstein/ansible-prometheus_installer.git
+  scm: git
+  version: 1652bd2d1c99b12208799d811433d8a9ad95a837
